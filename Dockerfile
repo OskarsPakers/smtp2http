@@ -10,7 +10,7 @@ ARG TARGETARCH
 ENV CGO_ENABLED=0
 RUN GOOS=linux GOARCH=$TARGETARCH go build -ldflags="-s -w" -o /out/smtp2http .
 
-FROM alpine:3.24
+FROM alpine:3.25
 COPY --from=builder /out/smtp2http /usr/bin/smtp2http
 # Runs as root because the default -listen is :smtp (port 25, privileged).
 # To drop root, bind high inside and publish 25 outside -- MX records carry no
